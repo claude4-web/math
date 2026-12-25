@@ -13,9 +13,9 @@
       (B ? "<div><h2>" + B.e.name + "倒數</h2><div>" + span(B.e) + "</div></div>" + (B.days ? '<div class="h">' + B.days + "<small>天</small></div>" : '<div class="m" style="font-size:46px;text-align:left">考試中，加油</div>')
         : "<div><h2>學測倒數</h2></div><div class=\"m\" style=\"text-align:left;font-size:30px\">新年度日期公布後更新</div>") + "</a>";
   }
-  /* ---- 占分表：直接讀學測網頁的資料 ---- */
+  /* ---- 占分表：和學測網頁用同一份資料，只看最近五年 ---- */
   function chart() {
-    var Y = DATA.years, U = DATA.units.A;
+    var Y = DATA.years.slice(0, 5), U = DATA.units.A;
     var rows = U.map(function (n, i) {
       var v = Y.map(function (y) { return DATA.questions.filter(function (q) { return q.s === "A" && q.y === y && q.u === i + 1; }).reduce(function (a, q) { return a + q.p; }, 0); });
       return { n: n, i: i + 1, v: v, s: v.reduce(function (a, b) { return a + b; }, 0) };
@@ -29,19 +29,25 @@
         return "<tr><th>" + r.n + "</th>" + r.v.map(function (v, j) { var d = Math.round(Math.sqrt(v) * k); return "<td>" + (v ? "<a " + ext(L.gsat + "#A-" + r.i + "-" + Y[j]) + ' style="width:' + d + "px;height:" + d + "px;font-size:" + Math.max(small ? 13 : 15, Math.round(d * .45)) + 'px" aria-label="' + r.n + "，" + Y[j] + " 年 " + v + ' 分"><span>' + v + "</span></a>" : "") + "</td>"; }).join("") + '<td class="av">' + Math.round(r.s / Y.length * 10) / 10 + "</td></tr>";
       }).join("") + "</tbody></table>" };
   }
-  var ch = chart();
+  function ch() {
+    var c = chart();
+    return "<div><h2>" + c.h + '</h2><p class="big" style="margin:16px 0 24px">圈圈越大，當年占分越多。點圈圈就看到題目，上課可以直接投影。</p><a class="btn" ' + go("gsat") + ">看完整的圖</a></div>" + c.t;
+  }
   function ent(id, t, s, col, fg, deg) { return "<a " + go(id) + '><svg viewBox="0 0 267 230" style="background:' + col + '" aria-hidden="true">' + lines(133 - (90 - deg) * 1.6, 240, 16, 15, 1.9, deg, fg, 1.5, .85) + "</svg><h3>" + t + "</h3><p>" + s + "</p></a>"; }
   page("home", '<div class="hero"><svg viewBox="0 0 1280 540" aria-hidden="true">' + petal(950, 600, 520, 1.75, 152, C.r, 14) + petal(950, 600, 585, 2.1, 112, C.y, 14) + petal(950, 600, 560, 1.95, 75, C.g, 14) + petal(950, 600, 500, 1.75, 33, C.p, 14) +
     '</svg><div class="w"><h1>文華高中<br>數學科</h1><p>把數學想清楚，<br>讓解題思維看得見。</p></div></div>' +
     '<div class="soft sec"><div class="w"><div class="two" id="count">' + two() + "</div>" +
     '<div class="mid"><section class="card" id="daily" aria-label="今日一題"></section><a class="card pickc" ' + go("pick") + '><div><h2>數學怎麼選</h2><p class="big">數 A 還是數 B？做個小測驗。</p></div><svg viewBox="0 0 308 150" fill="none" stroke-width="9" stroke-linecap="round" aria-hidden="true"><path d="M18 75H50C90 75 85 32 125 32H290" stroke="#6FA8FF"/><path d="M18 75H50C90 75 85 120 125 120H290" stroke="#F0935A"/><g fill="#1B2A41" stroke="#fff" stroke-width="6"><circle cx="18" cy="75" r="11"/><circle cx="160" cy="32" r="11"/><circle cx="160" cy="120" r="11"/></g><g fill="#fff" font-size="21" font-weight="700"><text x="184" y="20">數學 A</text><text x="184" y="108">數學 B</text></g></svg><span class="btn o" style="text-align:center;border-color:#fff">幫我想想</span></a></div></div></div>' +
     '<div class="sec"><div class="w"><h2>從哪一瓣開始？</h2><div class="ent">' + ent("practice", "段考練習", "高一到高二，照單元練", C.r, "#fff", 118) + ent("gsat", "學測分主題", "五年的題目，照單元找", C.y, C.ink, 100) + ent("read", "數學閱讀", "下課十分鐘，讀一篇就好", C.g, "#fff", 82) + ent("lab", "互動實驗室", "先猜，再動手試試看", C.p, "#fff", 62) + "</div></div></div>" +
-    '<div class="sec chart"><div class="w"><div><h2>' + ch.h + '</h2><p class="big" style="margin:16px 0 24px">圈圈越大，當年占分越多。點圈圈就看到題目，上課可以直接投影。</p><a class="btn" ' + go("gsat") + ">看完整的圖</a></div>" + ch.t + "</div></div>");
+    '<div class="sec chart"><div class="w" id="ch">' + ch() + "</div></div>");
 
   /* ---- 今日一題 ---- */
   var box = $("#daily"), S0 = "2026-12-25", tab = "q", subj = load("subj") === "B" ? "B" : "A";
   function weekdays() { var n = 0, a = dayNo(S0), b = dayNo(T); for (var d = a + 1; d <= b; d++) { var w = (d + 4) % 7; if (w !== 0 && w !== 6) n++; } return Math.max(0, n); }
   function mod(a, n) { return ((a % n) + n) % n; }
+  /* 這一題屬於哪個單元，以學測網頁的分類為準 */
+  var unit = null;
+  function unitOf(y, s, n) { var q = DATA.questions.filter(function (q) { return q.y === +y && q.s === s && q.n === +n; })[0]; return q ? q.u : 0; }
   var wd = weekdays(), dn = Math.max(0, dayNo(T) - dayNo(S0)), weekend = /[日六]/.test(week(T));
   function seg(items, cur, name) { return '<div class="seg" role="group" aria-label="' + name + '">' + items.map(function (x) { return '<button data-' + name + '="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + x[1] + "</button>"; }).join("") + "</div>"; }
   function draw() {
@@ -52,8 +58,9 @@
   }
   function question(el) {
     var q = DAILY[subj][wd % DAILY[subj].length], id = q[0], kind = q[1], ans = q[2], y = id.slice(0, 3), n = id.split("-")[1];
+    unit = function () { return unitOf(y, subj, n) || q[3]; };
     var f = kind === "f", chosen = [];
-    el.innerHTML = '<p class="mut">' + y + " 年學測數學 " + subj + "　第 " + n + " 題　" + { s: "單選", m: "多選", f: "選填" }[kind] + "　" + DAILY.units[subj][q[3] - 1] + (weekend ? "　（週一換新題）" : "") + '</p><p class="mut swipe">題目可以左右滑動</p><div class="qimg" tabindex="0"><img src="img/q/' + id + '.png" width="1500" height="' + q[4] + '" alt="' + y + " 學測數" + subj + "第 " + n + ' 題"></div>' +
+    el.innerHTML = '<p class="mut">' + y + " 年學測數學 " + subj + "　第 " + n + " 題　" + { s: "單選", m: "多選", f: "選填" }[kind] + '　<span id="unit">' + DATA.units[subj][unit() - 1] + "</span>" + (weekend ? "　（週一換新題）" : "") + '</p><p class="mut swipe">題目可以左右滑動</p><div class="qimg" tabindex="0"><img src="img/q/' + id + '.png" width="1500" height="' + q[4] + '" alt="' + y + " 學測數" + subj + "第 " + n + ' 題"></div>' +
       (f ? '<div class="cells">' + ans.split("").map(function (_, i) { return "<label>" + n + "-" + (i + 1) + '<select><option value="">　</option><option value="-">−</option><option>±</option>' + "0123456789".split("").map(function (d) { return "<option>" + d + "</option>"; }).join("") + "</select></label>"; }).join("") + "</div>"
         : '<div class="opt">' + [1, 2, 3, 4, 5].map(function (i) { return '<button aria-pressed="false" data-o="' + i + '" aria-label="選項 ' + i + '">' + i + "</button>"; }).join("") + "</div>") +
       '<div class="act"><button class="btn" id="chk">對答案</button><button class="btn o" id="show" hidden>看答案</button></div><div id="res" aria-live="polite"></div>';
@@ -66,15 +73,15 @@
       };
     });
     var pretty = f ? ans.split("").map(function (c, i) { return n + "-" + (i + 1) + " 填 " + (c === "-" ? "−" : c); }).join("，") : ans.split("").map(function (c) { return "(" + c + ")"; }).join("");
-    var more = "<p><a " + ext(L.gsat + "#" + subj + "-" + q[3]) + ">看這個單元五年的題目</a></p>";
+    function more() { return "<p><a " + ext(L.gsat + "#" + subj + "-" + unit()) + ">看這個單元五年的題目</a></p>"; }
     $("#chk").onclick = function () {
       var v = f ? $all("select", el).map(function (s) { return s.value; }) : chosen.slice().sort();
       if (!v.length || (f && v.some(function (x) { return !x; }))) { $("#res").innerHTML = '<p class="msg">' + (f ? "每一格都要填" : "先選答案") + "。</p>"; return; }
       var ok = v.join("") === ans;
-      $("#res").innerHTML = ok ? '<p class="msg ok">答對了！答案是 ' + pretty + "。</p>" + more : '<p class="msg no">還不對，再想一下。' + (kind === "m" ? "多選題要全部選對。" : "") + "</p>";
+      $("#res").innerHTML = ok ? '<p class="msg ok">答對了！答案是 ' + pretty + "。</p>" + more() : '<p class="msg no">還不對，再想一下。' + (kind === "m" ? "多選題要全部選對。" : "") + "</p>";
       if (!ok) $("#show").hidden = false;
     };
-    $("#show").onclick = function () { $("#res").innerHTML = '<p class="msg">答案是 ' + pretty + "。</p>" + more; };
+    $("#show").onclick = function () { $("#res").innerHTML = '<p class="msg">答案是 ' + pretty + "。</p>" + more(); };
   }
   /* ---- 24 點 ---- */
   function p24(el, k) {
@@ -159,4 +166,13 @@
   draw();
   /* 試算表的日期有變，只重畫兩張倒數卡片，做到一半的題目不受影響 */
   SHEET.use(["exams", "bigExams"], function () { $("#count").innerHTML = two(); });
+  /* 學測網頁的資料更新了，占分表和單元名稱跟著更新；讀不到就用 gsat-data.js 的備份 */
+  (function () {
+    var keep = DATA, s = document.createElement("script");
+    s.onload = function () {
+      try { $("#ch").innerHTML = ch(); var u = $("#unit"); if (u) u.innerHTML = DATA.units[subj][unit() - 1]; }
+      catch (e) { DATA = keep; $("#ch").innerHTML = ch(); }
+    };
+    s.src = L.gsat + "data.js?_=" + Math.floor(Date.now() / 6e5); document.head.appendChild(s);
+  })();
 })();
