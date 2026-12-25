@@ -1,0 +1,58 @@
+/* 各頁共用：選單、頁首、頁尾、日期、花瓣圖案 */
+var C = { r: "#D8232A", y: "#E3B722", g: "#17703A", p: "#5B4A9C", ink: "#1B2A41", a: "#1A66D6", b: "#B84E15", t: "#0E8A8A", line: "#D5DBE5" };
+var PAGES = [
+  ["home", "首頁", "index.html", C.ink], ["practice", "段考練習", "practice.html", C.r], ["gsat", "學測分主題", "gsat.html", C.y],
+  ["read", "數學閱讀", "read.html", C.g], ["lab", "互動實驗室", "lab.html", C.p], ["pick", "數學怎麼選", "pick.html", C.ink], ["about", "關於我們", "about.html", C.ink]
+];
+var EMBED = /[?&]e=1/.test(location.search);
+function param(k) { var m = new RegExp("[?&]" + k + "=([^&]*)").exec(location.search); return m ? decodeURIComponent(m[1]) : ""; }
+function $(s, r) { return (r || document).querySelector(s); }
+function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+/* 站內連結：放進協作平台時走協作平台網址 */
+function go(id, extra) {
+  var p = PAGES.filter(function (x) { return x[0] === id; })[0], s = SETTINGS.sites[id];
+  if (EMBED && s && !extra) return 'href="' + s + '" target="_top"';
+  var u = p[2] + (EMBED ? "?e=1" + (extra ? "&" + extra : "") : (extra ? "?" + extra : ""));
+  return 'href="' + u + '"';
+}
+function ext(u) { return 'href="' + u + '" target="_blank" rel="noopener"'; }
+/* 台灣日期（可用 ?date=2027-01-22 預覽某一天） */
+function today() { var d = param("date"); if (/^\d{4}-\d\d-\d\d$/.test(d)) return d; return new Date(Date.now() + 288e5).toISOString().slice(0, 10); }
+function dayNo(s) { return Math.round(Date.parse(s + "T00:00:00Z") / 864e5); }
+function week(s) { return "日一二三四五六".charAt(new Date(s + "T00:00:00Z").getUTCDay()); }
+function md(s) { return +s.slice(5, 7) + "／" + +s.slice(8) + "（" + week(s) + "）"; }
+function span(e) { return md(e.from) + (e.to && e.to !== e.from ? "–" + md(e.to) : ""); }
+/* 今天之後的下一場：{e, days}；days 為 0 表示正在考 */
+function nextExam(list) {
+  var t = dayNo(today()), a = list.filter(function (e) { return dayNo(e.to) >= t; }).sort(function (x, y) { return dayNo(x.from) - dayNo(y.from); });
+  return a.length ? { e: a[0], days: Math.max(0, dayNo(a[0].from) - t) } : null;
+}
+/* 花瓣：玫瑰線 r = R cos(kθ) 的一瓣 */
+function lobe(cx, cy, R, k, deg) {
+  var a = deg * Math.PI / 180, p = [], n = 80;
+  for (var i = 0; i <= n; i++) { var t = -Math.PI / (2 * k) + i / n * Math.PI / k, r = R * Math.cos(k * t); p.push((cx + r * Math.cos(t + a)).toFixed(1) + "," + (cy - r * Math.sin(t + a)).toFixed(1)); }
+  return "M" + p.join("L") + "Z";
+}
+function lines(cx, cy, step, n, k, deg, col, sw, op) {
+  var s = ""; for (var i = 1; i <= n; i++) s += '<path d="' + lobe(cx, cy, i * step, k, deg) + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" opacity="' + op + '"/>'; return s;
+}
+function petal(cx, cy, R, k, deg, fill, m) {
+  return '<path d="' + lobe(cx, cy, R, k, deg) + '" fill="' + fill + '" style="mix-blend-mode:multiply"/>' + lines(cx, cy, R / m, m - 1, k, deg, "#fff", 1.4, .8);
+}
+function band(title, sub, col, dark) {
+  var fg = dark ? C.ink : "#fff";
+  return '<header class="band" style="background:' + col + ";color:" + fg + '"><svg viewBox="0 0 720 230" aria-hidden="true">' + lines(770, 290, 36, 20, 2.1, 150, fg, 1.6, .6) +
+    '</svg><div class="w"><h1>' + title + "</h1><p>" + sub + "</p></div></header>";
+}
+function page(id, html) {
+  var me = PAGES.filter(function (x) { return x[0] === id; })[0];
+  var nav = EMBED ? "" : '<nav class="nav" aria-label="主選單"><div class="w"><a class="brand" href="index.html"><i></i>文華高中數學科</a><button class="menu" aria-expanded="false">選單</button><ul>' +
+    PAGES.map(function (p) { return "<li><a " + go(p[0]) + (p[0] === id ? ' aria-current="page" style="border-color:' + p[3] + (p[3] === C.y ? "" : ";color:" + p[3]) + '"' : "") + ">" + p[1] + "</a></li>"; }).join("") + "</ul></div></nav>";
+  var foot = '<footer class="foot"><div class="w"><div>臺中市立文華高級中等學校　數學科</div><div>' + SETTINGS.phone + "</div></div></footer>";
+  document.getElementById("app").innerHTML = nav + "<main>" + html + "</main>" + foot;
+  var m = $(".menu"); if (m) m.onclick = function () { var o = $(".nav").classList.toggle("open"); m.setAttribute("aria-expanded", o); };
+  if (me && id !== "home") document.title = me[1] + "｜文華高中數學科";
+}
+function frac(a, b) { return '<span class="frac"><span>' + a + "</span><span>" + b + "</span></span>"; }
+function save(k, v) { try { localStorage.setItem("whshmath-" + k, JSON.stringify(v)); } catch (e) {} }
+function load(k) { try { return JSON.parse(localStorage.getItem("whshmath-" + k)); } catch (e) { return null; } }

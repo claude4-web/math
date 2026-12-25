@@ -1,0 +1,21 @@
+.map .m{display:none}
+.uc{background:#fff;border-radius:8px;overflow:hidden}.uc h3{color:#fff;padding:11px 28px;font-size:25px}
+.ui{display:flex;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line)}.ui svg{flex:none;width:112px;margin-right:24px}
+.ui b{font-size:23px;font-weight:900}.ui p{line-height:1.5}
+.uc>p{padding:14px 28px;color:var(--mut)}
+.pv{border:2px solid;border-radius:8px;padding:26px 28px;display:flex;flex-direction:column}
+.pv h3{color:var(--ink);font-size:25px;margin:4px 0 12px}.pv .k{font-weight:700}
+.pv svg{margin:4px auto 12px;width:100%;max-width:330px}
+.pv .c{color:var(--ink)}
+.ob{border:2px solid;border-radius:6px;padding:8px 18px;font-weight:700;background:#fff}
+.ob[aria-pressed=true],.ob.on{color:#fff!important}
+.pv .ans{background:var(--soft);border-radius:6px;padding:14px 20px;margin:14px 0;color:var(--ink)}
+.quiz{background:var(--ink)}.quiz>.w>h2{color:#fff}
+.qz{background:#fff;border-radius:8px;padding:30px 34px;max-width:760px;margin:26px auto 0}
+.qz .pg{display:flex;margin:0 -3px 16px}.qz .pg i{height:8px;flex:1;border-radius:4px;background:var(--line);margin:0 3px}.qz .pg i.on{background:var(--ink)}
+.qz h3{font-size:27px;margin:4px 0 16px}
+.qo{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:6px;padding:11px 18px;font-weight:700;margin-bottom:9px;font-size:19px}.qo:hover{border-color:var(--ink)}.qo[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.go{display:flex;justify-content:space-between;align-items:center;margin-top:22px;color:var(--ink)}.go .btn{flex:none;margin-left:30px}
+.res{border-radius:8px;overflow:hidden;background:#fff;max-width:760px;margin:26px auto 0}.res header{color:#fff;padding:22px 34px}.res header b{display:block;font-size:36px;font-weight:900;line-height:1.35}.res>div{padding:24px 34px 30px}.res ul{padding-left:24px;margin:4px 0 18px;font-size:19px}
+.end .card{border:2px solid var(--ink)}
+@media(max-width:760px){.map .d{display:none}.map .m{display:block;margin:0 auto}.ui{padding:14px 18px}.ui svg{width:84px;margin-right:16px}.ui b{font-size:20px}.uc h3,.uc>p{padding-left:18px;padding-right:18px}.pv{padding:20px}.pv h3{font-size:22px}.go{display:block}.go .btn{margin:16px 0 0}.qz,.res>div,.res header{padding-left:20px;padding-right:20px}.qz h3{font-size:22px}.res header b{font-size:29px}.qo{font-size:18px}}

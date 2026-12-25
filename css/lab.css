@@ -1,0 +1,23 @@
+.lab{padding:56px 0}.lab:nth-of-type(even){background:#EFECF7}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-bottom:26px}
+.lh .row{margin-top:10px}
+.btn.v{background:var(--p);border-color:var(--p)}.btn.vo{background:#fff;color:var(--p);border-color:var(--p)}
+.lg{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);grid-gap:52px;align-items:center}
+.door{cursor:pointer}.door:hover rect{opacity:.9}
+.say{font-size:22px;font-weight:700;line-height:1.6;min-height:71px}
+.bar{height:30px;background:#DDD6EE;border-radius:4px;overflow:hidden}.bar i{display:block;height:30px;width:0;transition:width .5s}
+.bl{display:flex;justify-content:space-between;font-weight:700;font-size:19px;margin-top:12px}
+.sim{border-top:2px solid #C9BFE4;margin-top:22px;padding-top:18px}
+.tm{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--line);padding:9px 0;font-size:20px;font-weight:700}
+.tm b{font-size:42px;line-height:1.1}.tm b small{font-size:19px;margin-left:5px}
+input[type=range]{width:100%;height:34px;accent-color:#5B4A9C;margin-top:10px}
+.sea{touch-action:none;border-radius:8px;width:100%;height:auto;cursor:ew-resize}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:26px}
+.tiles button{text-align:left;border-radius:8px;border:3px solid transparent;padding:0}
+.tiles button[aria-pressed=true]{border-color:var(--p)}
+.tiles svg{width:100%;height:auto;border-radius:5px}
+.tiles div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 6px 6px;font-weight:700;font-size:21px}
+.tiles b{color:var(--p);font-size:31px;line-height:1.2}.tiles b small{font-size:16px;color:var(--ink);margin-left:3px}
+.only .lab{min-height:100vh;display:flex;align-items:center}.only .lab .w{width:100%;max-width:1500px}.only h2{font-size:46px}.only .lg{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.only .say,.only .big{font-size:27px}.only .foot{display:none}.only .tm b{font-size:58px}.only .tm,.only .bl{font-size:25px}.only .btn{font-size:23px}
+@media(max-width:980px){.lg,.only .lg{grid-template-columns:minmax(0,1fr);grid-gap:22px}.tiles{grid-template-columns:1fr 1fr;grid-gap:14px}.lab{padding:40px 0}.only h2{font-size:32px}.only .btn{font-size:18px}}
+@media(max-width:760px){.say{font-size:19px;min-height:62px}.tm b{font-size:34px}.tiles div{font-size:17px;display:block}.tiles b{font-size:25px;display:block}}

@@ -1,0 +1,6 @@
+.gf{width:100%;height:1240px;border:0;display:block}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.pub{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:14px;margin-top:20px}
+.pub a{background:#fff;border-radius:6px;text-align:center;padding:16px 0;font-size:20px;font-weight:700;text-decoration:none}
+.pub a:hover{background:var(--y)}
+@media(max-width:760px){.gf{height:900px}.pub{grid-template-columns:repeat(3,1fr)}.top .btn{margin-top:14px}}
