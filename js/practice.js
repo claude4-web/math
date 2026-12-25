@@ -21,7 +21,7 @@ var GNAME = { "A-5": "數列級數", "A-6": "數據分析", "A-7": "排列組合
     page("practice", band("段考練習", "找到這次的範圍，先練一份", C.r) + '<div class="sec"><div class="w"><div class="next"><h2>下一次段考</h2><table>' + next("高三") + next("高一、高二") + "</table></div>" +
       T.map(function (t) {
         return '<section class="term"><h2>' + t + "</h2><div>" + SETTINGS.practice.filter(function (u) { return u[0] === t; }).map(function (u) {
-          return '<div class="u"><div><b>' + u[1] + "</b>" + (u[2] ? "<em>" + u[2] + "</em>" : "") + (u[4] ? '<small>出處：' + u[4] + "</small>" : "") + '</div><div class="row"><a class="btn red" ' + ext(u[3]) + ">練習題</a>" + gsat(u) + "</div></div>";
+          return '<div class="u"><div><b>' + u[1] + "</b>" + (u[2] ? "<em>" + u[2] + "</em>" : "") + (u[4] ? '<small>出處：' + u[4] + "</small>" : "") + '</div><div class="row">' + gsat(u) + '<a class="btn red" ' + ext(u[3]) + ">練習題</a></div></div>";
         }).join("") + "</div></section>";
       }).join("") + '<p class="mut" style="margin-top:26px">' + (SETTINGS.practice.some(function (u) { return u[4]; }) ? "沒有另外標出處的" : "") + "練習題出處：教育部高中數學學科中心「定期考優良試題推介」，取自國教署普通型高中學科資源平臺。</p></div></div>");
   }
