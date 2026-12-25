@@ -68,13 +68,12 @@ var SETTINGS = {
     gsat:    "https://claude4-web.github.io/gsat/",
     mathsys: "https://srecruit.moe.edu.tw/mathsys/",
     school:  "https://web.whsh.tc.edu.tw/ischool/publish_page/1001/",
-    ceec:    "https://www.ceec.edu.tw/",
+    ceec:    "https://www.ceec.edu.tw/xmfile?xsmsid=0J052424829869345634",
     solutions: [
       ["三民", "https://elearning.sanmin.com.tw/Learn/PreviousTest/Math"],
-      ["龍騰", "https://po.ltedu.com.tw/index.php/files?id=171"],
-      ["南一", "https://trans.nani.com.tw/Nani_1/#/NaniProducts/4/data-id/67/chick-id/258"],
-      ["翰林", "https://www.hle.com.tw/book_detail/?code=HMAB-1-1"],
-      ["全華", "http://www.chwa.com.tw/NewCIV/CHWA108/index.asp#/monthly_hi"]
+      ["南一", "https://trans.nani.com.tw/NaniWeb/journal.jsp?group=senior&series=258"],
+      ["翰林", "https://www.ehanlin.com.tw/event/pre-exam/download/index.html#GSAT"],
+      ["全華", "https://www.chwa.com.tw/NewCIV/CHWA108/index.asp#/monthly_hi?ItemNo=0"]
     ]
   }
 };
