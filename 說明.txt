@@ -16,6 +16,7 @@ js/daily.js 和 img/q：今日一題的學測題。新一年的題目圖和答�
 js/articles.js：站內的數學文章，照最上面的說明加一筆。
 js/pick.js：選課頁的高二預告和小測驗。
 js/practice.js：段考練習的單元對到學測網頁的哪個單元。
+js/campus.js：互動實驗室「校園裡的向量」。校舍或走路的路線有變，改最上面的 PLACES 和 ROADS。campus3d.html 是 3D 校園，只放樓名，不用每年改。
 
 四、不用管的
 倒數和今日一題每天會自己換。謎題有 180 天份，用完會從頭輪。
@@ -24,7 +25,7 @@ js/practice.js：段考練習的單元對到學測網頁的哪個單元。
 換一份試算表：js/settings.js 的 sheet 換成新試算表的編號，js/sheet.js 的 gid 換成新的分頁編號。
 預覽某一天：網址後面加 ?date=2027-01-22
 放進 Google 協作平台：網址後面加 ?e=1，會收起上面的選單。
-改完 js 或 css 之後，把各個 .html 裡的 ?v=11 改成下一個數字，大家才會馬上看到新版。
+改完 js 或 css 之後，把各個 .html 裡的 ?v=12 改成下一個數字，大家才會馬上看到新版。
 
 字型 Barlow 採 SIL Open Font License，授權文字在 font/OFL.txt。
 學測試題出處：財團法人大學入學考試中心基金會。

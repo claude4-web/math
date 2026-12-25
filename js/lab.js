@@ -1,8 +1,8 @@
 (function () {
-  var only = param("only"), D = [["doors", "三門問題：換，還是不換？", "三扇門，一個獎品。先選一扇。", "doors"], ["guard", "救生員走哪條路最快？", "最快的路，不一定是最短的路。", "fermat"], ["bee", "蜂巢為什麼是六邊形？", "同樣大小的房間，誰用的牆最少？", "bee"]];
+  var only = param("only"), D = [["doors", "三門問題：換，還是不換？", "三扇門，一個獎品。先選一扇。", "doors"], ["guard", "救生員走哪條路最快？", "最快的路，不一定是最短的路。", "fermat"], ["bee", "蜂巢為什麼是六邊形？", "同樣大小的房間，誰用的牆最少？", "bee"], ["campus", "校園裡的向量：繞路走，結果一樣嗎？", "先數格子，再看答案。", ""]];
   var F = 'font-family="Barlow,\'Noto Sans TC\',\'PingFang TC\',\'Noto Sans CJK TC\',sans-serif"';
   page("lab", (only ? "" : band("互動實驗室", "先猜，再動手試試看", C.p)) + D.filter(function (d) { return !only || d[0] === only; }).map(function (d) {
-    return '<section class="lab" id="' + d[0] + '"><div class="w"><div class="lh"><div><h2>' + d[1] + '</h2><p class="big">' + d[2] + '</p></div><div class="row"><a class="btn vo" ' + (only ? go("lab") : go("read", "id=" + d[3])) + ">" + (only ? "回實驗室" : "讀文章") + "</a>" + (only ? "" : '<a class="btn vo" ' + ext("lab.html?e=1&only=" + d[0]) + ">放大投影</a>") + '</div></div><div class="body"></div></div></section>';
+    return '<section class="lab" id="' + d[0] + '"><div class="w"><div class="lh"><div><h2>' + d[1] + '</h2><p class="big">' + d[2] + '</p></div><div class="row">' + (only || d[3] ? '<a class="btn vo" ' + (only ? go("lab") : go("read", "id=" + d[3])) + ">" + (only ? "回實驗室" : "讀文章") + "</a>" : "") + (only ? "" : '<a class="btn vo" ' + ext("lab.html?e=1&only=" + d[0]) + ">放大投影</a>") + '</div></div><div class="body"></div></div></section>';
   }).join(""));
   if (only) document.body.className = "only";
   if (!only && location.hash) { var h = document.getElementById(location.hash.slice(1)); if (h) setTimeout(function () { h.scrollIntoView(); }, 50); }
