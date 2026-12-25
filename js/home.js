@@ -3,15 +3,16 @@
   /* ---- 倒數 ---- */
   function small(who) {
     var x = nextExam(SETTINGS.exams.filter(function (e) { return e.who === who; }));
-    return '<div class="l"><div><b>' + who + "</b><div>" + (x ? x.e.name + "　" + span(x.e) : "段考") + "</div></div>" +
-      (!x ? '<div class="m">' + NONE + "</div>" : x.days ? '<div class="n">' + x.days + "<small>天</small></div>" : '<div class="m">考試中，加油</div>') + "</div>";
+    if (!x) return '<div class="l"><div><b>' + who + '</b><div class="m">' + NONE + "</div></div></div>";
+    var d = "<div>" + x.e.name + "　" + span(x.e) + "</div>";
+    return x.days ? '<div class="l"><div><b>' + who + "</b>" + d + '</div><div class="n">' + x.days + "<small>天</small></div></div>" : '<div class="l go"><b>' + who + '</b><div class="m">考試中，加油</div>' + d + "</div>";
   }
   function two() {
     var B = nextExam(SETTINGS.bigExams);
     return '<a class="cd" ' + go("practice") + ' style="background:var(--r);color:#fff"><h2>段考倒數</h2><div>' + small("高三") + small("高一、高二") + "</div></a>" +
       '<a class="cd" ' + go("gsat") + ' style="background:var(--y)"><svg viewBox="0 0 556 300" aria-hidden="true">' + lines(570, 330, 24, 15, 2, 140, C.ink, 1.4, .42) + "</svg>" +
-      (B ? "<div><h2>" + B.e.name + "倒數</h2><div>" + span(B.e) + "</div></div>" + (B.days ? '<div class="h">' + B.days + "<small>天</small></div>" : '<div class="m" style="font-size:46px;text-align:left">考試中，加油</div>')
-        : "<div><h2>學測倒數</h2></div><div class=\"m\" style=\"text-align:left;font-size:30px\">新年度日期公布後更新</div>") + "</a>";
+      (B ? "<div><h2>" + B.e.name + "倒數</h2><div>" + span(B.e) + "</div></div>" + (B.days ? '<div class="h">' + B.days + "<small>天</small></div>" : '<div class="m" style="font-size:46px">考試中，加油</div>')
+        : "<div><h2>學測倒數</h2></div><div class=\"m\" style=\"font-size:30px\">新年度日期公布後更新</div>") + "</a>";
   }
   /* ---- 占分表：和學測網頁用同一份資料，只看最近五年 ---- */
   function chart() {
@@ -34,8 +35,8 @@
     return "<div><h2>" + c.h + '</h2><p class="big" style="margin:16px 0 24px">圈圈越大，當年占分越多。點圈圈就看到題目，上課可以直接投影。</p><a class="btn" ' + go("gsat") + ">看完整的圖</a></div>" + c.t;
   }
   function ent(id, t, s, col, fg, deg) { return "<a " + go(id) + '><svg viewBox="0 0 267 230" style="background:' + col + '" aria-hidden="true">' + lines(133 - (90 - deg) * 1.6, 240, 16, 15, 1.9, deg, fg, 1.5, .85) + "</svg><h3>" + t + "</h3><p>" + s + "</p></a>"; }
-  page("home", '<div class="hero"><svg viewBox="0 0 1280 540" aria-hidden="true">' + petal(950, 600, 520, 1.75, 152, C.r, 14) + petal(950, 600, 585, 2.1, 112, C.y, 14) + petal(950, 600, 560, 1.95, 75, C.g, 14) + petal(950, 600, 500, 1.75, 33, C.p, 14) +
-    '</svg><div class="w"><h1>文華高中<br>數學科</h1><p>把數學想清楚，<br>讓解題思維看得見。</p></div></div>' +
+  page("home", '<div class="hero"><div class="w"><svg viewBox="-474 -552 948 492" aria-hidden="true">' + petal(0, 0, 520, 1.75, 152, C.r, 14) + petal(0, 0, 585, 2.1, 112, C.y, 14) + petal(0, 0, 585, 2.1, 68, C.g, 14) + petal(0, 0, 520, 1.75, 28, C.p, 14) +
+    '</svg><h1>文華高中<br>數學科</h1><p>把數學想清楚，<br>讓解題思維看得見。</p></div></div>' +
     '<div class="soft sec"><div class="w"><div class="two" id="count">' + two() + "</div>" +
     '<div class="mid"><section class="card" id="daily" aria-label="今日一題"></section><a class="card pickc" ' + go("pick") + '><div><h2>數學怎麼選</h2><p class="big">數 A 還是數 B？做個小測驗。</p></div><svg viewBox="0 0 308 150" fill="none" stroke-width="9" stroke-linecap="round" aria-hidden="true"><path d="M18 75H50C90 75 85 32 125 32H290" stroke="#6FA8FF"/><path d="M18 75H50C90 75 85 120 125 120H290" stroke="#F0935A"/><g fill="#1B2A41" stroke="#fff" stroke-width="6"><circle cx="18" cy="75" r="11"/><circle cx="160" cy="32" r="11"/><circle cx="160" cy="120" r="11"/></g><g fill="#fff" font-size="21" font-weight="700"><text x="184" y="20">數學 A</text><text x="184" y="108">數學 B</text></g></svg><span class="btn o" style="text-align:center;border-color:#fff">幫我想想</span></a></div></div></div>' +
     '<div class="sec"><div class="w"><h2>從哪一瓣開始？</h2><div class="ent">' + ent("practice", "段考練習", "高一到高二，照單元練", C.r, "#fff", 118) + ent("gsat", "學測分主題", "五年的題目，照單元找", C.y, C.ink, 100) + ent("read", "數學閱讀", "下課十分鐘，讀一篇就好", C.g, "#fff", 82) + ent("lab", "互動實驗室", "先猜，再動手試試看", C.p, "#fff", 62) + "</div></div></div>" +

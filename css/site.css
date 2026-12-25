@@ -14,10 +14,10 @@ h2{font-size:34px}h3{font-size:24px}
 .w{max-width:1180px;margin:0 auto;padding:0 20px}
 .sec{padding:56px 0}.soft{background:var(--soft)}
 .mut{color:var(--mut)}
-.big{font-size:20px}.nw{white-space:nowrap}
+.big{font-size:20px}.nw{white-space:nowrap}.rg{display:inline-block}
 /* 選單 */
 .nav{background:#fff}
-.nav .w{max-width:1280px;display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.nav .w{display:flex;align-items:center;justify-content:space-between;min-height:64px}
 .brand{display:flex;align-items:center;text-decoration:none;font-weight:700;font-size:19px;white-space:nowrap}
 .brand i{width:56px;height:41px;background:url(../img/logo.png) 0 0/182px auto no-repeat;margin-right:12px}
 .nav ul{display:flex;list-style:none;font-weight:700}

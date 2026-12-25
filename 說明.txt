@@ -24,7 +24,7 @@ js/practice.js：段考練習的單元對到學測網頁的哪個單元。
 換一份試算表：js/settings.js 的 sheet 換成新試算表的編號，js/sheet.js 的 gid 換成新的分頁編號。
 預覽某一天：網址後面加 ?date=2027-01-22
 放進 Google 協作平台：網址後面加 ?e=1，會收起上面的選單。
-改完 js 或 css 之後，把各個 .html 裡的 ?v=8 改成下一個數字，大家才會馬上看到新版。
+改完 js 或 css 之後，把各個 .html 裡的 ?v=9 改成下一個數字，大家才會馬上看到新版。
 
 字型 Barlow 採 SIL Open Font License，授權文字在 font/OFL.txt。
 學測試題出處：財團法人大學入學考試中心基金會。

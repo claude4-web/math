@@ -1,3 +1,5 @@
+/* 框框比內容寬 64px，學測網頁自己的留白是左右各 32px，這樣兩邊的左右邊線會對齊 */
+.fr{max-width:1244px}@media(max-width:1243px){.fr{padding:0}}@media(max-width:760px){.fr{padding:0 6px}}
 .gf{width:100%;height:1240px;border:0;display:block}
 .gf.full{position:fixed;top:0;left:0;width:100%;height:100%!important;z-index:99;background:#fff}.lock{overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}

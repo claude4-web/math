@@ -26,9 +26,9 @@ function today() { var d = param("date"); if (/^\d{4}-\d\d-\d\d$/.test(d)) retur
 function dayNo(s) { return Math.round(Date.parse(s + "T00:00:00Z") / 864e5); }
 function week(s) { return "日一二三四五六".charAt(new Date(s + "T00:00:00Z").getUTCDay()); }
 function md(s) { return +s.slice(5, 7) + "／" + +s.slice(8) + "（" + week(s) + "）"; }
-/* 考試期間。每個日期不拆行，太長時只在中間的橫線後面換行 */
+/* 考試期間。放不下時整段一起換到下一行；還是太長，才在中間的橫線後面換行 */
 function nw(s) { return '<span class="nw">' + s + "</span>"; }
-function span(e) { return e.to && e.to !== e.from ? nw(md(e.from) + "–") + nw(md(e.to)) : nw(md(e.from)); }
+function span(e) { return e.to && e.to !== e.from ? '<span class="rg">' + nw(md(e.from) + "–") + nw(md(e.to)) + "</span>" : nw(md(e.from)); }
 /* 今天之後的下一場：{e, days}；days 為 0 表示正在考 */
 function nextExam(list) {
   var t = dayNo(today()), a = list.filter(function (e) { return dayNo(e.to) >= t; }).sort(function (x, y) { return dayNo(x.from) - dayNo(y.from); });
@@ -56,10 +56,49 @@ function page(id, html) {
   var r = came(), nav = EMBED ? (r ? '<div class="bk"><div class="w"><a href="' + r + '">← 回上一頁</a></div></div>' : "") : '<nav class="nav" aria-label="主選單"><div class="w"><a class="brand" href="index.html"><i></i>文華高中數學科</a><button class="menu" aria-expanded="false">選單</button><ul>' +
     PAGES.map(function (p) { return "<li><a " + go(p[0]) + (p[0] === id ? ' aria-current="page" style="border-color:' + p[3] + (p[3] === C.y ? "" : ";color:" + p[3]) + '"' : "") + ">" + p[1] + "</a></li>"; }).join("") + "</ul></div></nav>";
   var foot = '<footer class="foot"><div class="w"><div>臺中市立文華高級中等學校　數學科</div><div class="tel">' + SETTINGS.phone + "</div></div></footer>";
-  document.getElementById("app").innerHTML = nav + "<main>" + html + "</main>" + foot;
+  var app = document.getElementById("app"); app.innerHTML = nav + "<main>" + html + "</main>" + foot;
+  tidy(app);
+  if (!page.on && window.MutationObserver) { page.on = 1; new MutationObserver(function (r) {
+    r.map(function (x) { return x.target; }).filter(function (x, i, a) { return a.indexOf(x) === i && app.contains(x) && !x.closest(".tl"); }).forEach(function (x) { tidy(outer(x)); });
+  }).observe(app, { childList: true, subtree: true }); }
   var b = $(".bk a"); if (b) b.onclick = function () { history.back(); return false; };
   var m = $(".menu"); if (m) m.onclick = function () { var o = $(".nav").classList.toggle("open"); m.setAttribute("aria-expanded", o); };
   if (me && id !== "home") document.title = me[1] + "｜文華高中數學科";
+}
+/* 排版：段落最後一行不要只剩一兩個字。把最後一小句（或最後幾個字）綁在一起，要換行就整句一起換。
+   畫面上的文字有更新時，會自動再整理一次。 */
+var WORDS = window.Intl && Intl.Segmenter ? new Intl.Segmenter("zh-Hant", { granularity: "word" }) : null;
+function core(s) { return s.replace(/[\s，。、：；！？「」『』（）〈〉《》…]/g, "").length; }
+function wide(s) { return s.replace(/[\u0020-\u024f]/g, "").length + s.replace(/[^\u0020-\u024f]/g, "").length * .55; }
+/* 回傳要綁在一起的那一段從第幾個字開始；不用綁就回傳 -1。per 是一行放得下幾個字 */
+function tailAt(s, per) {
+  var max = Math.min(10, per * .62), c = s.match(/[^，。、：；！？]*[，。、：；！？」』）〉》]*/g).filter(Boolean), i = c.length - 1, t = c[i] || "";
+  while (i > 1 && core(t) < 4 && core(c[i - 1] + t) <= max) t = c[--i] + t;
+  if (!(i > 0 && core(t) <= max && core(t) >= (core(s) <= 8 ? 2 : 4))) {
+    var w = WORDS ? Array.from(WORDS.segment(s), function (x) { return x.segment; }) : s.split(""), k = w.length; t = "";
+    while (k > 0 && core(t) < 4) t = w[--k] + t;
+  }
+  return t.length < s.length && wide(t) <= per * .95 ? s.length - t.length : -1;
+}
+function outer(n) { while (getComputedStyle(n).display === "inline") n = n.parentNode; return n; }
+function tidy(root) {
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null, false), m = [], n;
+  function group(b) { for (var i = m.length - 1; i >= 0; i--) if (m[i].b === b) return m[i]; m.push({ b: b, t: [] }); return m[m.length - 1]; }
+  while ((n = w.nextNode())) {
+    if (n.nodeType === 1) { if (n.tagName === "BR") group(outer(n.parentNode)).t = []; continue; }
+    var e = n.parentNode; if (!n.data.trim() || e.closest("svg,select,.frac,.eq,.nav")) continue;
+    var g = group(outer(e)); if (e.closest(".tl")) g.ok = 1; g.t.push(n);
+  }
+  m.forEach(function (g) {
+    var t = g.t, s = t.map(function (x) { return x.data; }).join(""), per = g.b.clientWidth / parseFloat(getComputedStyle(g.b).fontSize);
+    if (g.ok || !t.length || !per || core(s) < 4) return;
+    var o = tailAt(s, per), i = 0; if (o < 0) return;
+    for (; o >= t[i].data.length; i++) o -= t[i].data.length;
+    var a = t[i], last = t[t.length - 1], p = a.parentNode, x = document.createElement("span"); x.className = "nw tl";
+    if (p !== g.b && !p.contains(last)) { while (p.parentNode !== g.b) p = p.parentNode; if (core(p.textContent) <= 6) { a = p; o = 0; } p = a.parentNode; }
+    if (o) a = a.splitText(o); if (a.previousSibling === last) last = a;
+    p.insertBefore(x, a); do x.appendChild(x.nextSibling); while (x.nextSibling && !x.contains(last));
+  });
 }
 function frac(a, b) { return '<span class="frac"><span>' + a + "</span><span>" + b + "</span></span>"; }
 function save(k, v) { try { localStorage.setItem("whshmath-" + k, JSON.stringify(v)); } catch (e) {} }

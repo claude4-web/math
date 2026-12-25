@@ -8,14 +8,17 @@ var GSAT = {
 };
 var GNAME = { "A-5": "數列級數", "A-6": "數據分析", "A-7": "排列組合", "A-8": "機率" };
 (function () {
-  function next(w) { var x = nextExam(SETTINGS.exams.filter(function (e) { return e.who === w; })); return "<span>" + w + "　" + (x ? x.e.name + " " + span(x.e) + "　" + (x.days ? nw("還有 <b>" + x.days + "</b> 天") : nw("<b>考試中，加油</b>")) : "下學期日期公布後更新") + "</span>"; }
+  function next(w) {
+    var x = nextExam(SETTINGS.exams.filter(function (e) { return e.who === w; }));
+    return "<tr><th>" + w + "</th>" + (x ? "<td>" + x.e.name + "　" + span(x.e) + "</td><td>" + nw(x.days ? "還有 <b>" + x.days + "</b> 天" : "<b>考試中，加油</b>") + "</td>" : "<td>下學期日期公布後更新</td><td></td>") + "</tr>";
+  }
   function gsat(u) {
     var g = GSAT[u[1] + u[2].slice(-1)] || GSAT[u[1]] || [], one = g.length < 2, same = !one && g[0].charAt(0) === g[1].charAt(0);
     return g.map(function (c) { return '<a class="btn o" ' + ext(SETTINGS.links.gsat + "#" + c) + ">學測題" + (one ? "" : "　" + (same ? GNAME[c] : "數 " + c.charAt(0))) + "</a>"; }).join("");
   }
   function draw() {
     var T = []; SETTINGS.practice.forEach(function (u) { if (T.indexOf(u[0]) < 0) T.push(u[0]); });
-    page("practice", band("段考練習", "找到這次的範圍，先練一份", C.r) + '<div class="sec"><div class="w"><div class="next"><h2>下一次段考</h2>' + next("高三") + next("高一、高二") + "</div>" +
+    page("practice", band("段考練習", "找到這次的範圍，先練一份", C.r) + '<div class="sec"><div class="w"><div class="next"><h2>下一次段考</h2><table>' + next("高三") + next("高一、高二") + "</table></div>" +
       T.map(function (t) {
         return '<section class="term"><h2>' + t + "</h2><div>" + SETTINGS.practice.filter(function (u) { return u[0] === t; }).map(function (u) {
           return '<div class="u"><div><b>' + u[1] + "</b>" + (u[2] ? "<em>" + u[2] + "</em>" : "") + (u[4] ? '<small>出處：' + u[4] + "</small>" : "") + '</div><div class="row"><a class="btn red" ' + ext(u[3]) + ">練習題</a>" + gsat(u) + "</div></div>";
