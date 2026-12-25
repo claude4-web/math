@@ -12,8 +12,7 @@
     articles: function (d) { return d.map(function (a) { return link(a.t, a.url); }); },
     practice: function (d) { return d.map(function (u) { return link(u[0] + "　" + u[1] + (u[2] ? "　" + u[2] : ""), u[3]); }); },
     links: function (d) {
-      return (d.phone ? ["電話　" + d.phone] : []).concat(d.ceec ? link("大考中心", d.ceec) : [], d.solutions.map(function (s) { return link(s[0], s[1]); }), d.mathsys ? link("招聯會校系採計", d.mathsys) : [], d.school ? link("教務處選課資料", d.school) : [],
-        PAGES.filter(function (p) { return d.sites[p[0]]; }).map(function (p) { return link("協作平台　" + p[1], d.sites[p[0]]); }));
+      return (d.phone ? ["電話　" + d.phone] : []).concat(d.ceec ? link("大考中心", d.ceec) : [], d.solutions.map(function (s) { return link(s[0], s[1]); }), d.mathsys ? link("招聯會校系採計", d.mathsys) : [], d.school ? link("教務處選課資料", d.school) : []);
     }
   };
   function draw() {

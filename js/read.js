@@ -4,7 +4,7 @@
   if (A) {
     var l = A.link, i = ARTICLES.indexOf(A), n = ARTICLES[(i + 1) % ARTICLES.length];
     page("read", '<article class="art"><a class="back" ' + go("read") + ">← 全部文章</a>" + cover[A.c]() + "<h1>" + A.t + '</h1><p class="sub">' + A.s + "</p>" + A.b + '<div class="end">' +
-      (l ? '<p><a class="btn gr" ' + (l[1] ? go(l[0]).replace(/href="([^"]*)"/, 'href="$1' + l[1] + '"').replace(/ data-go="[^"]*"/, "") : go(l[0])) + ">" + l[2] + "</a></p>" : "") +
+      (l ? '<p><a class="btn gr" ' + (l[1] ? go(l[0]).replace(/href="([^"]*)"/, 'href="$1' + l[1] + '"') : go(l[0])) + ">" + l[2] + "</a></p>" : "") +
       (A.src ? '<p class="mut">' + A.src + "</p>" : "") + (A.pdf ? "<p><a " + pdf(A.pdf) + ">看舊網站的原文（PDF）</a></p>" : "") + "<p>下一篇：<a " + go("read", "id=" + n.id) + ">" + n.t + "</a></p></div></article>");
     document.title = A.t + "｜文華高中數學科"; SHEET.use([]); return;
   }

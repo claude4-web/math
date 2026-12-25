@@ -24,6 +24,7 @@ h2{font-size:34px}h3{font-size:24px}
 .nav li a{display:block;text-decoration:none;padding:18px 0 13px;margin-left:24px;border-bottom:4px solid transparent}
 .nav li a:hover{border-color:var(--line)}
 .menu{display:none}
+.bk{background:var(--soft);font-weight:700}.bk a{display:inline-block;padding:10px 0}
 /* 頁首 */
 .band{position:relative;overflow:hidden;color:#fff}
 .band svg{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none}

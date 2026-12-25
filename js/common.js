@@ -8,12 +8,15 @@ var EMBED = /[?&]e=1/.test(location.search);
 function param(k) { var m = new RegExp("[?&]" + k + "=([^&]*)").exec(location.search); return m ? decodeURIComponent(m[1]) : ""; }
 function $(s, r) { return (r || document).querySelector(s); }
 function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-/* 站內連結：放進協作平台時走協作平台網址 */
+/* 站內連結。放在協作平台裡時（?e=1）也帶著 e=1，在同一個框框裡換頁；
+   協作平台不讓框框裡的連結換掉外面的頁面，所以從別頁點過來時，最上面會多一條「回上一頁」。 */
 function go(id, extra) {
-  var p = PAGES.filter(function (x) { return x[0] === id; })[0], s = SETTINGS.sites[id];
-  var u = p[2] + (EMBED ? "?e=1" + (extra ? "&" + extra : "") : (extra ? "?" + extra : ""));
-  if (!EMBED || extra) return 'href="' + u + '"';
-  return 'href="' + (s || u) + '"' + (s ? ' target="_top"' : "") + ' data-go="' + id + '"';
+  var p = PAGES.filter(function (x) { return x[0] === id; })[0], q = (EMBED ? ["e=1"] : []).concat(extra || []);
+  return 'href="' + p[2] + (q.length ? "?" + q.join("&") : "") + '"';
+}
+function came() {
+  var r = document.referrer, f = function (u) { return u.split(/[?#]/)[0]; }, dir = f(location.href).replace(/[^\/]*$/, "");
+  return EMBED && !param("only") && r.indexOf(dir) === 0 && f(r) !== f(location.href) ? r : "";
 }
 function ext(u) { return 'href="' + u + '" target="_blank" rel="noopener"'; }
 /* 試算表「連結」分頁裡的連結：試算表換了網址，這裡會跟著換 */
@@ -50,10 +53,11 @@ function band(title, sub, col, dark) {
 }
 function page(id, html) {
   var me = PAGES.filter(function (x) { return x[0] === id; })[0];
-  var nav = EMBED ? "" : '<nav class="nav" aria-label="主選單"><div class="w"><a class="brand" href="index.html"><i></i>文華高中數學科</a><button class="menu" aria-expanded="false">選單</button><ul>' +
+  var r = came(), nav = EMBED ? (r ? '<div class="bk"><div class="w"><a href="' + r + '">← 回上一頁</a></div></div>' : "") : '<nav class="nav" aria-label="主選單"><div class="w"><a class="brand" href="index.html"><i></i>文華高中數學科</a><button class="menu" aria-expanded="false">選單</button><ul>' +
     PAGES.map(function (p) { return "<li><a " + go(p[0]) + (p[0] === id ? ' aria-current="page" style="border-color:' + p[3] + (p[3] === C.y ? "" : ";color:" + p[3]) + '"' : "") + ">" + p[1] + "</a></li>"; }).join("") + "</ul></div></nav>";
   var foot = '<footer class="foot"><div class="w"><div>臺中市立文華高級中等學校　數學科</div><div class="tel">' + SETTINGS.phone + "</div></div></footer>";
   document.getElementById("app").innerHTML = nav + "<main>" + html + "</main>" + foot;
+  var b = $(".bk a"); if (b) b.onclick = function () { history.back(); return false; };
   var m = $(".menu"); if (m) m.onclick = function () { var o = $(".nav").classList.toggle("open"); m.setAttribute("aria-expanded", o); };
   if (me && id !== "home") document.title = me[1] + "｜文華高中數學科";
 }

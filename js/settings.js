@@ -76,8 +76,5 @@ var SETTINGS = {
       ["翰林", "https://www.hle.com.tw/book_detail/?code=HMAB-1-1"],
       ["全華", "http://www.chwa.com.tw/NewCIV/CHWA108/index.asp#/monthly_hi"]
     ]
-  },
-
-  /* 放進 Google 協作平台之後，把各頁網址填在這裡，頁面之間的連結就會走協作平台。沒填也能用。 */
-  sites: { home: "", practice: "", gsat: "", read: "", lab: "", pick: "", about: "" }
+  }
 };

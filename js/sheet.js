@@ -107,14 +107,13 @@ var SHEET = (function () {
       return out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
     },
     links: function (L, bad) {
-      var o = { phone: "", ceec: "", mathsys: "", school: "", solutions: [], sites: {} }, n = 0;
+      var o = { phone: "", ceec: "", mathsys: "", school: "", solutions: [] }, n = 0;
       L.forEach(function (r) {
         var p = r.t[0], m = r.t[1], v = r.t[2], u = url(v), hit;
         if (!v) return;
         if (/電話/.test(m)) { o.phone = v; n++; return; }
         if (!u) { bad.push((m || p) + "：網址要從 https:// 開始"); return; }
-        if (/協作平台/.test(p)) PAGES.forEach(function (x) { if (x[1] === m) { o.sites[x[0]] = u; hit = 1; } });
-        else if (/大考/.test(m)) { o.ceec = u; hit = 1; }
+        if (/大考/.test(m)) { o.ceec = u; hit = 1; }
         else if (/招聯|採計/.test(m)) { o.mathsys = u; hit = 1; }
         else if (/教務|選課/.test(m)) { o.school = u; hit = 1; }
         else if (/學測/.test(p) && m) { o.solutions.push([m, u]); hit = 1; }
@@ -149,21 +148,19 @@ var SHEET = (function () {
   }
 
   /* ---- 放進網站 ---- */
-  var now = {}, got = {}, K = SETTINGS.links, S = SETTINGS.sites, had = {};
-  Object.keys(S).forEach(function (p) { if (S[p]) had[p] = S[p]; });
+  var now = {}, got = {}, K = SETTINGS.links;
   Object.keys(TAB).forEach(function (k) { now[k] = SETTINGS[k]; });
-  now.links = { phone: SETTINGS.phone, ceec: K.ceec, mathsys: K.mathsys, school: K.school, solutions: K.solutions, sites: had };
+  now.links = { phone: SETTINGS.phone, ceec: K.ceec, mathsys: K.mathsys, school: K.school, solutions: K.solutions };
   function put(k, d) {
     now[k] = d;
     if (k !== "links") { SETTINGS[k] = d; return; }
     if (d.phone) SETTINGS.phone = d.phone;
     ["ceec", "mathsys", "school"].forEach(function (x) { if (d[x]) K[x] = d[x]; });
-    K.solutions = d.solutions; Object.keys(d.sites).forEach(function (p) { S[p] = d.sites[p]; });
+    K.solutions = d.solutions;
   }
   function relink() {
     var f = $(".tel"); if (f) f.innerHTML = SETTINGS.phone;
     $all("[data-link]").forEach(function (a) { a.setAttribute("href", K[a.getAttribute("data-link")]); });
-    $all("[data-go]").forEach(function (a) { var s = S[a.getAttribute("data-go")]; if (s) { a.setAttribute("href", s); a.setAttribute("target", "_top"); } });
   }
   var old = load("sheet");
   if (old && old.id === SETTINGS.sheet && old.v === 1 && old.d) try { got = old.d; Object.keys(got).forEach(function (k) { if (TAB[k]) put(k, got[k]); }); } catch (e) { got = {}; }
