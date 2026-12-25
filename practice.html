@@ -12,6 +12,15 @@
 <body>
 <div id="app"></div>
 <noscript>這個網頁要開啟 JavaScript 才能使用。</noscript>
+<script>
+/* 網路不穩、有檔案沒載到時，畫面會是空白的：自動重載一次，還是不行就請對方重新整理 */
+window.addEventListener("load", function () {
+  var a = document.getElementById("app"), s = null; try { s = sessionStorage; } catch (e) {}
+  if (a.firstChild) { if (s) s.removeItem("again"); return; }
+  if (s && !s.getItem("again")) { s.setItem("again", "1"); location.reload(); return; }
+  a.innerHTML = '<p style="padding:80px 20px;text-align:center">網頁沒有載完，請重新整理。</p>';
+});
+</script>
 <script src="js/settings.js?v=9"></script>
 <script src="js/common.js?v=9"></script>
 <script src="js/sheet.js?v=9"></script>
