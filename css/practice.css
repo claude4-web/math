@@ -8,3 +8,4 @@
 .u .row{flex:none}
 .btn.red{background:var(--r);border-color:var(--r)}
 @media(max-width:900px){.term{grid-template-columns:1fr;grid-gap:8px}.u{display:block}.u .row{margin-top:4px}.next{padding:18px 20px}.next h2,.next span{width:100%}}
+.u small{display:block;font-size:16px;color:var(--mut)}

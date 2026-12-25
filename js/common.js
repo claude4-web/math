@@ -11,17 +11,21 @@ function $all(s, r) { return Array.prototype.slice.call((r || document).querySel
 /* 站內連結：放進協作平台時走協作平台網址 */
 function go(id, extra) {
   var p = PAGES.filter(function (x) { return x[0] === id; })[0], s = SETTINGS.sites[id];
-  if (EMBED && s && !extra) return 'href="' + s + '" target="_top"';
   var u = p[2] + (EMBED ? "?e=1" + (extra ? "&" + extra : "") : (extra ? "?" + extra : ""));
-  return 'href="' + u + '"';
+  if (!EMBED || extra) return 'href="' + u + '"';
+  return 'href="' + (s || u) + '"' + (s ? ' target="_top"' : "") + ' data-go="' + id + '"';
 }
 function ext(u) { return 'href="' + u + '" target="_blank" rel="noopener"'; }
+/* 試算表「連結」分頁裡的連結：試算表換了網址，這裡會跟著換 */
+function lk(k) { return ext(SETTINGS.links[k]) + ' data-link="' + k + '"'; }
 /* 台灣日期（可用 ?date=2027-01-22 預覽某一天） */
 function today() { var d = param("date"); if (/^\d{4}-\d\d-\d\d$/.test(d)) return d; return new Date(Date.now() + 288e5).toISOString().slice(0, 10); }
 function dayNo(s) { return Math.round(Date.parse(s + "T00:00:00Z") / 864e5); }
 function week(s) { return "日一二三四五六".charAt(new Date(s + "T00:00:00Z").getUTCDay()); }
 function md(s) { return +s.slice(5, 7) + "／" + +s.slice(8) + "（" + week(s) + "）"; }
-function span(e) { return md(e.from) + (e.to && e.to !== e.from ? "–" + md(e.to) : ""); }
+/* 考試期間。每個日期不拆行，太長時只在中間的橫線後面換行 */
+function nw(s) { return '<span class="nw">' + s + "</span>"; }
+function span(e) { return e.to && e.to !== e.from ? nw(md(e.from) + "–") + nw(md(e.to)) : nw(md(e.from)); }
 /* 今天之後的下一場：{e, days}；days 為 0 表示正在考 */
 function nextExam(list) {
   var t = dayNo(today()), a = list.filter(function (e) { return dayNo(e.to) >= t; }).sort(function (x, y) { return dayNo(x.from) - dayNo(y.from); });
@@ -48,7 +52,7 @@ function page(id, html) {
   var me = PAGES.filter(function (x) { return x[0] === id; })[0];
   var nav = EMBED ? "" : '<nav class="nav" aria-label="主選單"><div class="w"><a class="brand" href="index.html"><i></i>文華高中數學科</a><button class="menu" aria-expanded="false">選單</button><ul>' +
     PAGES.map(function (p) { return "<li><a " + go(p[0]) + (p[0] === id ? ' aria-current="page" style="border-color:' + p[3] + (p[3] === C.y ? "" : ";color:" + p[3]) + '"' : "") + ">" + p[1] + "</a></li>"; }).join("") + "</ul></div></nav>";
-  var foot = '<footer class="foot"><div class="w"><div>臺中市立文華高級中等學校　數學科</div><div>' + SETTINGS.phone + "</div></div></footer>";
+  var foot = '<footer class="foot"><div class="w"><div>臺中市立文華高級中等學校　數學科</div><div class="tel">' + SETTINGS.phone + "</div></div></footer>";
   document.getElementById("app").innerHTML = nav + "<main>" + html + "</main>" + foot;
   var m = $(".menu"); if (m) m.onclick = function () { var o = $(".nav").classList.toggle("open"); m.setAttribute("aria-expanded", o); };
   if (me && id !== "home") document.title = me[1] + "｜文華高中數學科";

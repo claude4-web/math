@@ -14,7 +14,7 @@ h2{font-size:34px}h3{font-size:24px}
 .w{max-width:1180px;margin:0 auto;padding:0 20px}
 .sec{padding:56px 0}.soft{background:var(--soft)}
 .mut{color:var(--mut)}
-.big{font-size:20px}
+.big{font-size:20px}.nw{white-space:nowrap}
 /* 選單 */
 .nav{background:#fff}
 .nav .w{max-width:1280px;display:flex;align-items:center;justify-content:space-between;min-height:64px}

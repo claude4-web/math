@@ -13,3 +13,4 @@
 .art .end{border-top:3px solid var(--ink);margin-top:40px;padding-top:24px}
 @media(max-width:980px){.grid{grid-template-columns:1fr 1fr;grid-gap:26px 18px}}
 @media(max-width:760px){.grid h2{font-size:19px}.grid p{font-size:16px}.art{font-size:18px;padding-top:22px}.art h1{font-size:33px}.art .sub{font-size:19px}.art h3{font-size:22px}.art .eq{font-size:20px}.art table{font-size:16px}.art th,.art td{padding:7px 5px}}
+.grid .from{font-size:16px;font-weight:700;color:var(--g);overflow-wrap:anywhere}.grid .from svg{display:inline-block;width:15px;height:15px;margin-left:6px;border-radius:0;vertical-align:-1px}

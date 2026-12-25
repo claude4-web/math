@@ -1,0 +1,7 @@
+#sum{border-radius:8px;padding:26px 30px;background:var(--soft)}#sum h2{font-size:30px}#sum p{margin-top:6px}#sum .btn{margin-top:18px}
+#sum.good{background:#E4F0E7}#sum.bad{background:#FBE9EA}
+.tab{padding:26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:190px minmax(0,1fr);grid-gap:30px}
+.tab h3{font-size:24px}.tab .st{font-weight:700;font-size:20px}.tab .st.r{color:var(--r)}.tab .st.g{color:var(--g)}
+.tab ul{list-style:none;margin-top:8px}.tab li{padding:4px 0}.tab li.x{color:var(--r);font-weight:700}
+.tab li b{display:inline-block;margin-left:16px;white-space:nowrap}.tab a{overflow-wrap:anywhere}
+@media(max-width:760px){.tab{grid-template-columns:1fr;grid-gap:4px;padding:20px 0}#sum{padding:20px}#sum h2{font-size:25px}}
