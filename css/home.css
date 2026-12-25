@@ -61,3 +61,7 @@
  .dh .seg{margin:8px 8px 0 0}.pz{grid-template-columns:1fr;grid-gap:18px}.wall{grid-template-columns:repeat(5,56px)}.wall button{width:56px;height:56px}
  .nums button{min-width:66px;height:66px;font-size:29px;margin-right:9px}.ops button{width:52px}
 }
+/* 平板寬度：花瓣縮小靠右，不壓到文字 */
+@media(min-width:761px) and (max-width:1100px){
+ .hero{height:470px}.hero svg{height:400px;width:948px;right:-70px;top:auto;bottom:0}.hero .w{padding-top:72px}.hero h1{font-size:64px}.hero p{font-size:21px;margin-top:12px}
+}
