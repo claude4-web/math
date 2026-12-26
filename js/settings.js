@@ -40,22 +40,26 @@ var SETTINGS = {
     [79,"陳○傑"],[78,"涂○源"]
   ],
 
-  /* 段考練習：學期、單元、適用科別、網址、出處（空白就是學科中心） */
+  /* 段考練習：學期、單元、適用科別（空白就是數 A、數 B 都放）、練習題網址、出處（空白就是學科中心）、線上測驗網址、標示 */
   practice: [
-    ["高一上", "數與式", "", "https://drive.google.com/file/d/112XGqjxMsPysU0_2vfQFnbeCz2ZanLmO/view", ""],
-    ["高一上", "多項式", "", "https://drive.google.com/file/d/12VI4aQPOutBWr7K551Hi2lwIhADsttGj/view", ""],
-    ["高一上", "直線與圓", "", "https://drive.google.com/file/d/1ifXOUvcJolOSR8DVtVsMG_JloUAuClHy/view", ""],
-    ["高一下", "數列級數、數據分析", "", "https://drive.google.com/file/d/1Enzw4E0rwRGAk68PVmxAZUJN626FgxkX/view", ""],
-    ["高一下", "排列組合、機率", "", "https://drive.google.com/file/d/1MgrUYV9uGvVYAlQyNpz4iKm_FR63U89c/view", ""],
-    ["高一下", "三角比", "", "https://drive.google.com/file/d/1YP3ey2SIPcp07cMgCFxvwZ5bLABRUNKl/view", ""],
-    ["高二上", "三角函數", "", "https://drive.google.com/file/d/13WpaLrn6VhIuc2WuU6ohX1QgrQZbJQDB/view", ""],
-    ["高二上", "指數與對數函數", "數學 A", "https://drive.google.com/file/d/1x7pBGmmniHYgNNZH44nqAdLtor3Cp2KE/view", ""],
-    ["高二上", "指數與對數函數", "數學 B", "https://drive.google.com/file/d/17iw6Ic0P-XR5mDcXMc2P_4t7upnbPc30/view", ""],
-    ["高二上", "平面向量", "", "https://drive.google.com/file/d/1PNtf-h_0nqIEh5f_XgX590sWckcPjE14/view", ""],
-    ["高二下", "空間向量", "數學 A", "https://drive.google.com/file/d/1Y8HIL-N7QQZUbcoo1B5QCbJGQc36kX1S/view", ""],
-    ["高二下", "空間中的平面與直線", "數學 A", "https://drive.google.com/file/d/1i-5x3llLE_h1313SJItGVXUwxRPjQZKO/view", ""],
-    ["高二下", "空間概念", "數學 B", "https://drive.google.com/file/d/1EMSzrRKTt_Lfm-U7fRv7CRGmueBCIHCo/view", ""],
-    ["高二下", "機率", "", "https://drive.google.com/file/d/1H6eFUejWL0t29oCvp59Te6WhUdgPWTOf/view", ""]
+    ["高一上", "數與式", "", "https://drive.google.com/file/d/1ex-YXsp3G-6oXEj1q3jOYwqiN9vsupz2/view", "", "https://www.junyiacademy.org/exam/c433d9289baa40ac944a67e044cb80c9?parent-topic-id=j-m10-exam", "115 年新題"],
+    ["高一上", "多項式", "", "https://drive.google.com/file/d/1AWHhQPdXfoDt_R614d0cbWjxTBkKlAfm/view", "", "https://www.junyiacademy.org/exam/3dbf289edd78427abbd81f36ea194ea5?parent-topic-id=j-m10-exam", "115 年新題"],
+    ["高一上", "直線與圓", "", "https://drive.google.com/file/d/1Mflyior1JrpYsgvmkza_XLjTLCObDaYW/view", "", "https://www.junyiacademy.org/exam/209c1910fe0a4b75aaee41e3b0b61927?parent-topic-id=j-m10-exam", "115 年新題"],
+    ["高一下", "數列級數", "", "https://drive.google.com/file/d/1Enzw4E0rwRGAk68PVmxAZUJN626FgxkX/view", "", "https://www.junyiacademy.org/topics/j-m10a-c04-lca", ""],
+    ["高一下", "數據分析", "", "https://drive.google.com/file/d/1Enzw4E0rwRGAk68PVmxAZUJN626FgxkX/view", "", "https://www.junyiacademy.org/topics/j-m10a-c05-lca", ""],
+    ["高一下", "排列組合", "", "https://drive.google.com/file/d/1MgrUYV9uGvVYAlQyNpz4iKm_FR63U89c/view", "", "https://www.junyiacademy.org/topics/j-m10a-c06-lca", ""],
+    ["高一下", "機率", "", "https://drive.google.com/file/d/1MgrUYV9uGvVYAlQyNpz4iKm_FR63U89c/view", "", "https://www.junyiacademy.org/topics/j-m10a-c06-lca", ""],
+    ["高一下", "三角比", "", "https://drive.google.com/file/d/1YP3ey2SIPcp07cMgCFxvwZ5bLABRUNKl/view", "", "https://www.junyiacademy.org/topics/j-m10a-c07-lca", ""],
+    ["高二上", "三角函數", "數學 A", "https://drive.google.com/file/d/1sWrVKLCeSOJWDrelqEzSdRKtx0i5g22x/view", "", "https://www.junyiacademy.org/exam/56ba9a9bd880408e823374190c635f47?parent-topic-id=j-m11-exam", "115 年新題"],
+    ["高二上", "指數與對數函數", "數學 A", "https://drive.google.com/file/d/13Jd5uNZMAVskuIy749GhL4kkb1rKzD-X/view", "", "https://www.junyiacademy.org/exam/014d41952fd74c39bcb100bbbc21c744?parent-topic-id=j-m11-exam", "115 年新題"],
+    ["高二上", "平面向量", "數學 A", "https://drive.google.com/file/d/1pZUakB6z8d3ehlwpaZD9WNdjcgRQ7P1G/view", "", "https://www.junyiacademy.org/exam/2bc56df70c2e45efb16f8048c92ade4b?parent-topic-id=j-m11-exam", "115 年新題"],
+    ["高二上", "三角函數", "數學 B", "https://drive.google.com/file/d/1K3lSGs_AXapuETR5686_Oqxsjv81n8oa/view", "", "https://www.junyiacademy.org/exam/28b0fd5c38c342f080ce59f56303deca?parent-topic-id=j-m11-exam", "115 年新題"],
+    ["高二上", "指數與對數函數", "數學 B", "https://drive.google.com/file/d/1wrE72FsVlO19YnVwbU3JSy3WO38PApDW/view", "", "https://www.junyiacademy.org/exam/8cd2f677d8654e088210f4d1159df12d?parent-topic-id=j-m11-exam", "115 年新題"],
+    ["高二上", "平面向量", "數學 B", "https://drive.google.com/file/d/1TKQcX3KKWPSiOzEEYM4P0tkwnHNBSRvr/view", "", "https://www.junyiacademy.org/exam/13f59e4540094e5594f89f5d3e8b1c88?parent-topic-id=j-m11-exam", "115 年新題"],
+    ["高二下", "空間向量", "數學 A", "https://drive.google.com/file/d/1Y8HIL-N7QQZUbcoo1B5QCbJGQc36kX1S/view", "", "https://www.junyiacademy.org/exam/6b6107e3486c419bbfa8ddf143ed347e?parent-topic-id=j-m11-exam", ""],
+    ["高二下", "空間中的平面與直線", "數學 A", "https://drive.google.com/file/d/1i-5x3llLE_h1313SJItGVXUwxRPjQZKO/view", "", "https://www.junyiacademy.org/exam/0361914f60da4d80aee255ff69c96037?parent-topic-id=j-m11-exam", ""],
+    ["高二下", "空間概念", "數學 B", "https://drive.google.com/file/d/1EMSzrRKTt_Lfm-U7fRv7CRGmueBCIHCo/view", "", "", ""],
+    ["高二下", "機率", "", "https://drive.google.com/file/d/1H6eFUejWL0t29oCvp59Te6WhUdgPWTOf/view", "", "https://www.junyiacademy.org/exam/df9d957f397243dc9cfe1e9dbd281c88?parent-topic-id=j-m11-exam", ""]
   ],
 
   /* 推薦的外站文章：{ t 標題, s 一句介紹, url 網址, g 分類 } */

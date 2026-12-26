@@ -10,7 +10,7 @@
     teachers: function (d) { return [d.map(function (t) { return t[0]; }).join("、")]; },
     chairs: function (d) { return ["最新：" + d[0][0] + " 學年度　" + d[0][1]]; },
     articles: function (d) { return d.map(function (a) { return link(a.t, a.url); }); },
-    practice: function (d) { return d.map(function (u) { return link(u[0] + "　" + u[1] + (u[2] ? "　" + u[2] : ""), u[3]); }); },
+    practice: function (d) { return d.map(function (u) { return link(u[0] + "　" + u[1] + (u[2] ? "　" + u[2] : ""), u[3]) + (u[5] ? "<br>" + link("線上測驗", u[5]) : ""); }); },
     links: function (d) {
       return (d.phone ? ["電話　" + d.phone] : []).concat(d.ceec ? link("大考中心", d.ceec) : [], d.solutions.map(function (s) { return link(s[0], s[1]); }), d.mathsys ? link("招聯會校系採計", d.mathsys) : [], d.school ? link("教務處選課資料", d.school) : []);
     }

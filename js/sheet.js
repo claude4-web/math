@@ -12,7 +12,7 @@ var SHEET = (function () {
     teachers: { gid: 103, name: "老師名單", cols: ["姓名", "到職日"] },
     chairs:   { gid: 104, name: "科主席",   cols: ["學年度", "姓名"] },
     articles: { gid: 105, name: "好文章",   cols: ["標題", "一句介紹", "網址", "分類"], empty: 1 },
-    practice: { gid: 106, name: "段考練習", cols: ["學期", "單元", "適用", "網址", "出處"] },
+    practice: { gid: 106, name: "段考練習", cols: ["學期", "單元", "適用", "網址", "出處", "線上測驗", "標示"] },
     links:    { gid: 107, name: "連結",     cols: ["用在哪裡", "名稱", "網址"] }
   };
   var TERMS = ["高一上", "高一下", "高二上", "高二下", "高三上", "高三下"];
@@ -99,10 +99,11 @@ var SHEET = (function () {
     practice: function (L, bad) {
       var out = [];
       L.forEach(function (r, i) {
-        var u = url(r.t[3]), o = TERMS.indexOf(r.t[0]), n = r.t[0] + "　" + (r.t[1] || "練習題") + (r.t[2] ? "　" + r.t[2] : "");
+        var u = url(r.t[3]), v = url(r.t[5]), o = TERMS.indexOf(r.t[0]), n = r.t[0] + "　" + (r.t[1] || "練習題") + (r.t[2] ? "　" + r.t[2] : "");
         if (o < 0) { bad.push(n + "：「學期」還沒選"); return; }
         if (!u) { bad.push(n + "：網址要從 https:// 開始"); return; }
-        out.push([o, i, [r.t[0], r.t[1] || "練習題", r.t[2], u, /學科中心/.test(r.t[4]) ? "" : r.t[4]]]);
+        if (r.t[5] && !v) bad.push(n + "：線上測驗的網址要從 https:// 開始，先不放");
+        out.push([o, i, [r.t[0], r.t[1] || "練習題", r.t[2], u, /學科中心/.test(r.t[4]) ? "" : r.t[4], v, r.t[6]]]);
       });
       return out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
     },
